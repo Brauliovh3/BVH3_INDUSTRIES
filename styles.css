@@ -5207,6 +5207,120 @@ body {
     outline-offset: 3px;
 }
 
+/* Memories Gallery */
+.memories-gallery {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.memories-intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--primary-cyan);
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent);
+}
+
+.memories-kicker {
+    grid-row: span 2;
+    color: var(--primary-pink);
+    font-family: var(--font-primary);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.memories-intro h3 {
+    font-family: var(--font-primary);
+    color: var(--primary-yellow);
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+
+.memories-intro p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.memories-grid .memory-card {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.memories-grid .memory-card:nth-child(1),
+.memories-grid .memory-card:nth-child(4) {
+    grid-column: span 3;
+}
+
+.memories-grid .memory-card .card-top {
+    min-height: 3rem;
+    align-items: flex-start;
+}
+
+.memories-grid .memory-card .card-text {
+    margin-top: auto;
+}
+
+.memory-index {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.65rem;
+    z-index: 2;
+    padding: 0.2rem 0.4rem;
+    color: var(--primary-yellow);
+    background: rgba(0, 0, 0, 0.75);
+    font-family: var(--font-primary);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.memory-thumbnail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.memory-thumbnail--video {
+    background: #000;
+}
+
+@media (max-width: 900px) {
+    .memories-grid .memory-card,
+    .memories-grid .memory-card:nth-child(1),
+    .memories-grid .memory-card:nth-child(4) {
+        grid-column: span 3;
+    }
+}
+
+@media (max-width: 560px) {
+    .memories-intro {
+        display: block;
+    }
+    .memories-kicker {
+        display: block;
+        margin-bottom: 0.65rem;
+    }
+    .memories-intro p {
+        margin-top: 0.4rem;
+    }
+    .memories-grid .memory-card,
+    .memories-grid .memory-card:nth-child(1),
+    .memories-grid .memory-card:nth-child(4) {
+        grid-column: span 6;
+    }
+}
+
 /* Memory Cards */
 .memory-card {
     min-width: 0;

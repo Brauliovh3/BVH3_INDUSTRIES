@@ -502,7 +502,7 @@
                         openViewer();
                     }
                 });
-                
+
                 // Implement lazy loading for video thumbnails
                 this.setupLazyVideoThumbnail(card);
             });
