@@ -117,6 +117,8 @@
                 
                 navMenu?.classList.remove('active');
                 navToggle?.classList.remove('active');
+                navToggle?.setAttribute('aria-expanded', 'false');
+                navToggle?.setAttribute('aria-label', 'Abrir menú de navegación');
                 document.body.style.overflow = '';
             });
 
@@ -146,7 +148,7 @@
 
         // Close mobile menu when clicking outside
         document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && 
+            if (window.innerWidth <= 1100 &&
                 navMenu.classList.contains('active') &&
                 !navMenu.contains(e.target) &&
                 !navToggle.contains(e.target)) {
@@ -422,7 +424,15 @@
 
         const navBtns = document.querySelectorAll('.nav-btn');
         const activeNavSection = section === 'project-view' ? 'projects' : section;
-        navBtns.forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-section') === activeNavSection));
+        navBtns.forEach(btn => {
+            const isCurrent = btn.getAttribute('data-section') === activeNavSection;
+            btn.classList.toggle('active', isCurrent);
+            if (isCurrent) {
+                btn.setAttribute('aria-current', 'page');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
+        });
 
         this.activeSection = section;
         if (section === 'home') {
@@ -4128,6 +4138,9 @@
     toggleMobileMenu(navMenu, navToggle) {
         navMenu.classList.toggle('active');
         navToggle.classList.toggle('active');
+        const isOpen = navMenu.classList.contains('active');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
         
         // Prevent body scroll when menu is open on mobile
         if (navMenu.classList.contains('active')) {
@@ -4140,6 +4153,8 @@
     closeMobileMenu(navMenu, navToggle) {
         navMenu.classList.remove('active');
         navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
         document.body.style.overflow = '';
     }
 
@@ -4148,7 +4163,7 @@
         const navMenu = document.querySelector('.nav-menu');
         const navToggle = document.getElementById('navToggle');
         
-        if (window.innerWidth > 768) {
+        if (window.innerWidth > 1100) {
             this.closeMobileMenu(navMenu, navToggle);
         }
     }
