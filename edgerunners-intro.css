@@ -702,10 +702,7 @@ body.bvh3-future-core.bvh3-edgerunners .logo-lockup strong {
   letter-spacing:.13em;
 }
 body.bvh3-future-core.bvh3-edgerunners .logo-lockup small {
-  color:#a9b5b8;
-  font:700 .48rem/1.35 'Orbitron',monospace;
-  letter-spacing:.1em;
-  white-space:nowrap;
+  display:none;
 }
 body.bvh3-future-core.bvh3-edgerunners .nav-btn {
   position:relative;
