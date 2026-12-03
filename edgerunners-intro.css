@@ -231,7 +231,7 @@ body.bvh3-future-core.bvh3-edgerunners :is(#about,#projects,#project-view,#memor
   box-shadow:5px 5px 0 rgba(255,41,188,.06);
 }
 body.bvh3-future-core.bvh3-edgerunners :is(#projects,#memories,#apps) :is(.portfolio-card,.app-tile,.memory-card) {
-  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  clip-path:none;
 }
 body.bvh3-future-core.bvh3-edgerunners :is(#about,#projects,#memories,#apps,#skills,#contact) :is(.portfolio-card,.profile-service,.app-tile,.memory-card,.tech-chip,.contact-card) {transition:transform .24s ease,border-color .24s ease,background-color .24s ease;}
 
@@ -257,33 +257,140 @@ body.bvh3-future-core.bvh3-edgerunners #about .profile-service-number {color:var
 body.bvh3-future-core.bvh3-edgerunners #about .profile-principle {border-left:4px solid var(--eg-pink);}
 body.bvh3-future-core.bvh3-edgerunners #about .profile-project-link {background:var(--eg-yellow);color:#08090d;border-color:var(--eg-yellow);border-radius:0;}
 
-/* Projects: mission board / featured dossier */
+/* Projects: premium Night City showcase */
 body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-intro {
-  border-left:4px solid var(--eg-yellow);padding:0 0 1.2rem 1rem;
+  border-left:0;border-bottom:1px solid rgba(252,238,10,.22);
+  padding:0 0 1.1rem;margin-bottom:1.35rem;
 }
 body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature {
-  border:1px solid var(--eg-yellow);
-  background:linear-gradient(135deg,#1a181c,#0d1119);
-  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);
+  min-height:390px;
+  grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);
+  border:1px solid rgba(252,238,10,.34);
+  border-radius:16px;
+  background:linear-gradient(135deg,rgba(26,29,38,.98),rgba(9,13,20,.98));
+  box-shadow:0 22px 48px rgba(0,0,0,.24);
+  overflow:hidden;
+  clip-path:none;
 }
 body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual {
-  background:repeating-linear-gradient(132deg,rgba(252,238,10,.075) 0 23px,transparent 23px 49px),radial-gradient(circle at center,rgba(255,41,188,.19),transparent 57%),#15141a;
-  border-right:3px solid var(--eg-yellow);
+  min-height:390px;
+  background:
+    radial-gradient(circle at 50% 47%,rgba(35,233,227,.16),transparent 28%),
+    linear-gradient(145deg,rgba(252,238,10,.09),transparent 44%),
+    repeating-linear-gradient(132deg,rgba(252,238,10,.035) 0 18px,transparent 18px 42px),
+    linear-gradient(145deg,#171820,#0b1019);
+  border-right:1px solid rgba(252,238,10,.22);
 }
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual::after {border-color:var(--eg-yellow);}
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-body {background:linear-gradient(135deg,#10141a,#14151d);}
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature h3 {color:#fff;font-weight:900;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual::before {
+  opacity:.58;
+  background:linear-gradient(0deg,#091018e8,#09101850 55%,#091018ba),url('src/images/fondo.png') center/cover;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual::after {
+  inset:18px;
+  border:1px solid rgba(252,238,10,.34);
+  border-radius:12px;
+  animation:none;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual img {
+  width:132px;height:132px;
+  filter:drop-shadow(0 0 22px rgba(35,233,227,.34)) drop-shadow(0 10px 24px rgba(255,41,188,.16));
+  animation:none;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-body {
+  display:flex;flex-direction:column;
+  min-width:0;padding:clamp(1.6rem,3vw,2.35rem);
+  background:linear-gradient(145deg,#11151e,#0c1119);
+  border-top:0;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature h3 {
+  max-width:18ch;color:#fff;font-weight:900;margin:.2rem 0 .8rem;
+  text-wrap:balance;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature .portfolio-description {
+  max-width:58ch;margin-bottom:1.1rem;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature .portfolio-category {margin:.9rem 0 .45rem;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-status {
+  border-radius:999px;padding:.38rem .62rem;
+  border-color:rgba(35,233,227,.32);
+  background:rgba(35,233,227,.07);
+  color:var(--eg-cyan);
+  white-space:nowrap;
+}
 body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card {
-  position:relative;background:linear-gradient(140deg,#1d1b1e,#0c1119 75%);border-top:3px solid rgba(252,238,10,.84);
+  position:relative;
+  min-height:390px;
+  height:100%;
+  padding:1.35rem;
+  border:1px solid rgba(255,255,255,.13);
+  border-top:2px solid rgba(252,238,10,.82);
+  border-radius:14px;
+  background:linear-gradient(145deg,#171820,#0c1119 76%);
+  box-shadow:0 14px 32px rgba(0,0,0,.18);
+  clip-path:none;
+  overflow:hidden;
 }
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card::before {content:'';display:block;position:absolute;top:0;right:0;width:17%;height:7px;background:var(--eg-pink);pointer-events:none;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card::before {
+  content:'';display:block;position:absolute;
+  top:0;right:0;width:28%;height:2px;
+  background:var(--eg-pink);pointer-events:none;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card--miku {border-top-color:var(--eg-pink);}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card--gore {border-top-color:var(--eg-cyan);}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card--security {border-top-color:#ff7bc9;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card--quantum {border-top-color:var(--eg-yellow);}
 body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card-index {color:var(--eg-yellow);}
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-status {color:var(--eg-cyan);}
-body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-collection-heading h3 {color:#fff;}
-body.bvh3-future-core.bvh3-edgerunners #projects :is(.portfolio-button--primary,.portfolio-card-action) {
-  border-radius:0;background:var(--eg-yellow);border-color:var(--eg-yellow);color:#07080d;
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card-meta {margin-bottom:.15rem;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-category {
+  min-height:2.1em;margin:1.1rem 0 .55rem;color:#cbd7d9;
 }
-body.bvh3-future-core.bvh3-edgerunners #projects :is(.portfolio-button:not(.portfolio-button--primary)) {border-radius:0;border-color:var(--eg-cyan);}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card h3 {
+  min-height:2.9em;margin:0 0 .65rem;color:#fff;
+  line-height:1.45!important;overflow-wrap:anywhere;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card .portfolio-description {
+  flex-grow:1;margin:0 0 1rem;color:#becbd0;
+  line-height:1.55!important;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-tags {
+  min-height:33px;margin:0 0 1rem;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-tags li {
+  border-radius:7px;padding:.38rem .55rem;
+  border-color:rgba(35,233,227,.18);background:rgba(35,233,227,.055);
+  color:#cfdadc;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-progress {margin:.15rem 0 1.1rem;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-progress-track {
+  height:5px;border-radius:999px;background:rgba(252,238,10,.10);
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-progress-track span {
+  border-radius:999px;background:linear-gradient(90deg,var(--eg-cyan),var(--eg-yellow));
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-collection-heading {
+  margin:2.2rem 0 1.1rem;
+  border-top:1px solid rgba(255,255,255,.08);padding-top:1.35rem;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-collection-heading h3 {color:#fff;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;gap:1.1rem;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects :is(.portfolio-button--primary,.portfolio-card-action) {
+  border-radius:9px;background:var(--eg-yellow);border-color:var(--eg-yellow);color:#07080d;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects :is(.portfolio-button:not(.portfolio-button--primary)) {
+  border-radius:9px;border-color:rgba(35,233,227,.55);
+  background:rgba(35,233,227,.045);color:#dcfbfa;
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-actions {margin-top:auto;}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card-action {
+  margin-top:auto;padding:.88rem 1rem;border:1px solid rgba(252,238,10,.42);
+  background:rgba(252,238,10,.07);
+}
+body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card-action:hover {
+  background:var(--eg-yellow);border-color:var(--eg-yellow);color:#08090d;
+}
 body.bvh3-future-core.bvh3-edgerunners #project-view .portfolio-detail {border-left:5px solid var(--eg-yellow);}
 
 /* Memories: raw archive / tape aesthetic, retained viewer. */
@@ -459,8 +566,13 @@ body.bvh3-future-core.bvh3-edgerunners .social-link {color:var(--eg-yellow);back
   body.bvh3-future-core.bvh3-edgerunners :is(#about,#projects,#project-view,#memories,#apps,#skills,#depool,#contact) .section-header {padding:1rem 0 1rem .8rem;}
   body.bvh3-future-core.bvh3-edgerunners :is(#about,#projects,#project-view,#memories,#apps,#skills,#depool,#contact) .section-title {font-size:clamp(1.25rem,5.8vw,2rem);letter-spacing:-.04em;gap:.25rem;}
   body.bvh3-future-core.bvh3-edgerunners :is(#about,#projects,#project-view,#memories,#apps,#skills,#contact) :is(.panel,.card,.portfolio-card,.portfolio-feature,.portfolio-detail,.profile-identity,.profile-service,.profile-principle,.memory-card,.contact-card,.tech-chip) {min-width:0;max-width:100%;}
-  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature {grid-template-columns:minmax(0,1fr);clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,0 100%);}
-  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual {min-height:216px;border-right:0;border-bottom:3px solid var(--eg-yellow);}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature {min-height:0;grid-template-columns:minmax(0,1fr);clip-path:none;border-radius:14px;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-visual {min-height:216px;border-right:0;border-bottom:1px solid rgba(252,238,10,.24);}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature-body {padding:1.25rem;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature h3 {max-width:none;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card {min-height:370px;border-radius:12px;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-card h3 {min-height:0;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-category {min-height:0;}
   body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-grid,
   body.bvh3-future-core.bvh3-edgerunners #memories .card-grid,
   body.bvh3-future-core.bvh3-edgerunners #apps .card-grid--apps,
@@ -654,6 +766,8 @@ body.bvh3-future-core.bvh3-edgerunners .cyber-footer::before {
   }
   body.bvh3-future-core.bvh3-edgerunners #home .title-main {font-size:clamp(2rem,4.6vw,3.3rem);}
   body.bvh3-future-core.bvh3-edgerunners #home .hero-logo {min-height:290px;}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  body.bvh3-future-core.bvh3-edgerunners #projects .portfolio-feature {grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);}
 }
 @media (max-width:700px) {
   body.bvh3-future-core.bvh3-edgerunners #home .title-main {
