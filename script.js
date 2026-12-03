@@ -1228,10 +1228,6 @@
                         <span class="project-link-label">CANAL</span>
                         <span class="project-link-url">Sigue el canal oficial</span>
                     </a>
-                    <a class="project-link-card miku-link" href="https://wa.me/51953073477" target="_blank" rel="noopener">
-                        <span class="project-link-label">BOT</span>
-                        <span class="project-link-url">Habla con el bot</span>
-                    </a>
                     <a class="project-link-card miku-link" href="https://wa.me/51921090483" target="_blank" rel="noopener">
                         <span class="project-link-label">CREADOR</span>
                         <span class="project-link-url">Contacta al desarrollador</span>
